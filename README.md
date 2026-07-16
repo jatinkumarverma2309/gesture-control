@@ -17,6 +17,7 @@ This project is a real-time computer vision system that enables users to control
 * 📸 Screenshot capture feature
 * ⚡ FPS display and performance tracking
 * 🎨 Clean and interactive UI overlay
+* ✨ Premium Glassmorphism Web Dashboard with real-time gesture telemetry
 
 ---
 
@@ -48,7 +49,7 @@ gesture-control/
 ### 1️⃣ Clone the repository
 
 ```bash
-git clone https://github.com/Nikhil9897/gesture-control.git
+git clone https://github.com/jatinkumarverma2309/gesture-control.git
 cd gesture-control
 ```
 
