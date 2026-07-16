@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesture Control Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Gesture Control</h1>
+            <p>Seamless touchless interaction powered by Computer Vision</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Video Feed -->
+            <div class="glass-panel video-container">
+                <img src="{{ url_for('video_feed') }}" alt="Video Feed" class="video-feed">
+            </div>
+
+            <!-- Metrics Panel -->
+            <div class="glass-panel metrics-container">
+                <div class="metric-card">
+                    <div class="metric-title">Current Mode</div>
+                    <div class="metric-value mode" id="mode-val">Loading...</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-title">Volume</div>
+                    <div class="metric-value" id="vol-val">--%</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-title">Brightness</div>
+                    <div class="metric-value" id="bright-val">--%</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-title">FPS</div>
+                    <div class="metric-value" id="fps-val">--</div>
+                </div>
+
+                <div class="controls-guide">
+                    <h3>Controls</h3>
+                    <ul>
+                        <li><span>✊</span> 0 Fingers: Media Play/Pause</li>
+                        <li><span>☝️</span> 1 Finger: Volume Control</li>
+                        <li><span>✌️</span> 2 Fingers: Mouse Move (Pinch to click)</li>
+                        <li><span>🤟</span> 3 Fingers: Brightness Control</li>
+                        <li><span>🖐️</span> 4 Fingers: Vertical Scroll</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Poll for metrics every 200ms
+        setInterval(async () => {
+            try {
+                const response = await fetch('/metrics');
+                const data = await response.json();
+                
+                document.getElementById('mode-val').innerText = data.mode;
+                document.getElementById('vol-val').innerText = `${data.volume}%`;
+                document.getElementById('bright-val').innerText = `${data.brightness}%`;
+                document.getElementById('fps-val').innerText = data.fps;
+            } catch (error) {
+                console.error("Error fetching metrics:", error);
+            }
+        }, 200);
+    </script>
+</body>
+</html>
