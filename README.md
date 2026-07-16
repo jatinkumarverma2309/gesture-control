@@ -96,9 +96,12 @@ Note: The Streamlit interface is provided for visualization purposes. The core s
 
 | Gesture            | Function                |
 | ------------------ | ----------------------- |
+| ✊ Zero fingers    | Media Play/Pause        |
 | ☝️ One finger      | Volume control mode     |
+| ✌️ Two fingers     | Mouse Control Mode      |
 | 🤟 Three fingers   | Brightness control mode |
-| 🤏 Finger distance | Adjust value            |
+| 🖐️ Four fingers    | Vertical Scroll Mode    |
+| 🤏 Finger distance | Adjust value / Click    |
 
 ---
 
@@ -120,10 +123,9 @@ Note: The Streamlit interface is provided for visualization purposes. The core s
 
 ## 📊 Future Improvements
 
-* Add mouse control using gestures
-* Add media playback control (play/pause)
-* Improve UI with advanced frontend frameworks
-* Add gesture-based shortcuts
+* Multi-hand support for complex gestures
+* Custom gesture training pipeline
+* Native Mac/Linux brightness control support
 
 ---
 
